@@ -1,0 +1,101 @@
+[gd_scene format=3 uid="uid://3a6fvgmj4gkq"]
+
+[ext_resource type="Script" uid="uid://cp44164g7nds5" path="res://main.gd" id="1_1bvp3"]
+[ext_resource type="Script" uid="uid://bhy67m0cr85y1" path="res://character_body_2d.gd" id="1_ig7tw"]
+[ext_resource type="Texture2D" uid="uid://mlfurqr2bkbk" path="res://icon.svg" id="2_0xm2m"]
+[ext_resource type="Script" uid="uid://dvtm6yhi4pplf" path="res://enemy.gd" id="3_h2yge"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_ig7tw"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0xm2m"]
+size = Vector2(28, 561)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_h2yge"]
+size = Vector2(24, 565)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1bvp3"]
+size = Vector2(1059, 20)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_lquwl"]
+size = Vector2(1048, 9)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7mycd"]
+size = Vector2(91, 59)
+
+[node name="Node2D" type="Node2D" unique_id=371348564]
+script = ExtResource("1_1bvp3")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=334734253]
+offset_left = -36.0
+offset_top = -9.0
+offset_right = 1144.0
+offset_bottom = 647.0
+color = Color(0.47843137, 0.62352943, 0.25882354, 1)
+
+[node name="CharacterBody2D" type="CharacterBody2D" parent="." unique_id=258814683]
+position = Vector2(533, 300)
+collision_mask = 3
+script = ExtResource("1_ig7tw")
+
+[node name="Sprite2D" type="Sprite2D" parent="CharacterBody2D" unique_id=1270739458]
+texture = ExtResource("2_0xm2m")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CharacterBody2D" unique_id=1004073383]
+shape = SubResource("CircleShape2D_ig7tw")
+
+[node name="WallLeft" type="StaticBody2D" parent="." unique_id=41364312]
+position = Vector2(0, 300)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WallLeft" unique_id=549179091]
+position = Vector2(46, 15.5)
+shape = SubResource("RectangleShape2D_0xm2m")
+
+[node name="WallRight" type="StaticBody2D" parent="." unique_id=127899935]
+position = Vector2(1100, 300)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WallRight" unique_id=141518823]
+position = Vector2(-2, 17.5)
+shape = SubResource("RectangleShape2D_h2yge")
+
+[node name="WallTop" type="StaticBody2D" parent="." unique_id=1136509604]
+position = Vector2(579, 20)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WallTop" unique_id=1045246885]
+position = Vector2(0, 20)
+shape = SubResource("RectangleShape2D_1bvp3")
+
+[node name="WallBottom" type="StaticBody2D" parent="." unique_id=84095872]
+position = Vector2(576, 600)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WallBottom" unique_id=1470412233]
+position = Vector2(-8, -11.5)
+shape = SubResource("RectangleShape2D_lquwl")
+
+[node name="ScoreLabel" type="Label" parent="." unique_id=523595499]
+offset_left = 20.0
+offset_top = 20.0
+offset_right = 81.0
+offset_bottom = 43.0
+theme_override_font_sizes/font_size = 32
+text = "Score: 0"
+
+[node name="GameOverLabel" type="Label" parent="." unique_id=608315858]
+visible = false
+offset_left = 400.0
+offset_top = 280.0
+offset_right = 497.0
+offset_bottom = 303.0
+theme_override_font_sizes/font_size = 64
+text = "GAME OVER!"
+
+[node name="Enemy" type="StaticBody2D" parent="." unique_id=228197726]
+script = ExtResource("3_h2yge")
+
+[node name="ColorRect" type="ColorRect" parent="Enemy" unique_id=699116354]
+offset_right = 50.0
+offset_bottom = 50.0
+color = Color(0.81960785, 0.08627451, 0.09019608, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Enemy" unique_id=408978445]
+position = Vector2(34.5, 19.5)
+shape = SubResource("RectangleShape2D_7mycd")
